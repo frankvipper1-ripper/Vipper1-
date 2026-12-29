@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VIPPER AI STUDIO</title><link rel="stylesheet" href="/static/style.css"></head>
+<body><div class="shell">
+<aside class="sidebar"><div class="logo">✦ VIPPER <span>AI STUDIO</span></div><div class="navtitle">CREATE</div>
+<nav>
+<button class="nav active" data-view="home">⌂ <span>Dashboard</span></button>
+<button class="nav" data-view="images">▧ <span>AI Image Generator</span></button>
+<button class="nav" data-view="videos">▶ <span>AI Video Generator</span></button>
+<button class="nav" data-view="photo">✧ <span>Photo Editor</span></button>
+<button class="nav" data-view="videoedit">▣ <span>Video Editor</span></button>
+<button class="nav" data-view="audio">♫ <span>Audio Studio</span></button>
+<div class="navtitle">LIBRARY</div><button class="nav" data-view="projects">▤ <span>My Projects</span></button>
+<button class="nav" data-view="account">◉ <span>Account</span></button><button class="nav" data-view="settings">⚙ <span>Settings</span></button>
+</nav><div class="sidefoot">Creative tools in one workspace.<br><small>Provider credentials stay on the server.</small></div></aside>
+<main><header><div><div class="eyebrow">YOUR CREATIVE WORKSPACE</div><h1 id="heading">Create something incredible.</h1><p id="subheading">Generate, edit and organize visual content.</p></div><div class="headright"><span id="authState" class="status">Guest session</span><button class="outline small" id="logoutBtn">Sign out</button></div></header>
+<div id="alert" class="alert hidden"></div>
+<section id="home" class="view">
+<div class="hero"><div><div class="eyebrow">WELCOME TO YOUR STUDIO</div><h2>Ideas into images, videos & stories.</h2><p>Create with AI, refine your media and keep projects organized in one place.</p><button data-go="images">Start creating →</button></div><div class="heroicon">✦◈</div></div>
+<div class="stats"><article><small>PROJECTS</small><b id="statProjects">—</b></article><article><small>IMAGE GENERATION</small><b id="statImage">Check setup</b></article><article><small>VIDEO GENERATION</small><b id="statVideo">Check setup</b></article></div>
+<div class="tiles">
+<div class="tile" data-go="images"><i>▧</i><div><b>AI Image Generator</b><p>Generate images from text prompts.</p></div></div>
+<div class="tile" data-go="videos"><i>▶</i><div><b>AI Video Generator</b><p>Submit text-to-video jobs to a configured provider.</p></div></div>
+<div class="tile" data-go="photo"><i>✧</i><div><b>Photo Editor</b><p>Adjust and export images in your browser.</p></div></div>
+<div class="tile" data-go="videoedit"><i>▣</i><div><b>Video Editor</b><p>Trim and export clips with FFmpeg when installed.</p></div></div>
+<div class="tile" data-go="audio"><i>♫</i><div><b>Audio Studio</b><p>Preview audio and prepare voiceover projects.</p></div></div>
+<div class="tile" data-go="projects"><i>▤</i><div><b>My Projects</b><p>Browse saved prompts and generated files.</p></div></div></div>
+</section>
+<section id="images" class="view hidden"><div class="panel"><h2>▧ AI Image Generator</h2><p class="muted">Uses the OpenAI Images API when an API key is configured on the server.</p>
+<label>Describe your image<textarea id="imagePrompt" placeholder="A cinematic mountain lake at sunrise, realistic photography, beautiful atmospheric light..."></textarea></label>
+<div class="fields"><label>Style<select id="imageStyle"><option>Photorealistic</option><option>Cinematic</option><option>Anime</option><option>3D illustration</option><option>Digital art</option><option>Minimalist</option></select></label><label>Aspect ratio<select id="imageSize"><option value="1024x1024">Square</option><option value="1536x1024">Landscape</option><option value="1024x1536">Portrait</option></select></label></div>
+<div class="actions"><button id="generateImage">Generate image</button><button class="outline" id="saveImagePrompt">Save prompt</button></div><div id="imageResult" class="result">Your generated image will appear here.</div></div></section>
+<section id="videos" class="view hidden"><div class="panel"><h2>▶ AI Video Generator</h2><p class="muted">Connect a compatible video provider through the backend environment settings.</p>
+<label>Describe your video<textarea id="videoPrompt" placeholder="A cinematic tracking shot through a futuristic city at blue hour..."></textarea></label>
+<div class="fields"><label>Duration (seconds)<select id="videoDuration"><option>5</option><option>10</option><option>15</option></select></label><label>Aspect ratio<select id="videoRatio"><option>16:9</option><option>9:16</option><option>1:1</option></select></label></div>
+<label>Optional source image<input type="file" id="videoSource" accept="image/*"></label><div class="actions"><button id="generateVideo">Submit video job</button><button class="outline" id="saveVideoPrompt">Save prompt</button></div><div id="videoResult" class="result">Video job status and output will appear here.</div></div></section>
+<section id="photo" class="view hidden"><div class="panel"><h2>✧ Photo Editor</h2><p class="muted">Client-side editing: your photo stays in your browser until you download it.</p><label>Choose photo<input type="file" id="photoFile" accept="image/*"></label>
+<div class="fields three"><label>Brightness <output id="brightOut">100%</output><input id="brightness" type="range" min="20" max="200" value="100"></label><label>Contrast <output id="contrastOut">100%</output><input id="contrast" type="range" min="20" max="200" value="100"></label><label>Saturation <output id="satOut">100%</output><input id="saturation" type="range" min="0" max="200" value="100"></label></div>
+<div class="fields"><label>Rotate<select id="rotate"><option value="0">0°</option><option value="90">90°</option><option value="180">180°</option><option value="270">270°</option></select></label><label>Flip<select id="flip"><option value="none">None</option><option value="horizontal">Horizontal</option><option value="vertical">Vertical</option></select></label></div>
+<div class="canvasbox"><canvas id="photoCanvas"></canvas><span id="photoPlaceholder">Upload a photo to begin.</span></div><div class="actions"><button id="downloadPhoto">Download PNG</button><button class="outline" id="resetPhoto">Reset</button></div></div></section>
+<section id="videoedit" class="view hidden"><div class="panel"><h2>▣ Video Editor</h2><p class="muted">Upload a clip, set trim points, and export through FFmpeg on the server. This uploads the selected clip for processing.</p>
+<label>Video file<input type="file" id="editVideo" accept="video/*"></label><video id="videoPlayer" class="videoplayer" controls></video>
+<div class="fields"><label>Start time (seconds)<input id="trimStart" type="number" min="0" value="0" step=".1"></label><label>End time (seconds)<input id="trimEnd" type="number" min="0" value="5" step=".1"></label></div><div class="actions"><button id="trimBtn">Trim & export</button></div><div id="trimResult" class="result">Exported clip will appear here.</div></div></section>
+<section id="audio" class="view hidden"><div class="panel"><h2>♫ Audio Studio</h2><p class="muted">Preview audio files and save voiceover scripts. Speech generation can be added through a compatible provider.</p><label>Voiceover script<textarea id="audioScript" placeholder="Write your narration..."></textarea></label><label>Upload audio<input type="file" id="audioFile" accept="audio/*"></label><audio id="audioPlayer" controls></audio><div class="actions"><button id="saveAudio">Save script</button></div></div></section>
+<section id="projects" class="view hidden"><div class="panel"><h2>My Projects</h2><div id="projectList" class="projectlist">Loading projects…</div></div></section>
+<section id="account" class="view hidden"><div class="panel"><h2>Account</h2><div id="accountPanel">Loading…</div><div class="authforms"><form id="registerForm"><h3>Create account</h3><label>Email<input type="email" id="regEmail" required></label><label>Password<input type="password" id="regPassword" minlength="10" required></label><button>Create account</button></form><form id="loginForm"><h3>Sign in</h3><label>Email<input type="email" id="loginEmail" required></label><label>Password<input type="password" id="loginPassword" required></label><button>Sign in</button></form></div></div></section>
+<section id="settings" class="view hidden"><div class="panel"><h2>Settings & integrations</h2><div id="healthInfo">Checking backend configuration…</div><div class="callout">API keys must be set in the server's <code>.env</code> file. Never paste secret keys into this page or commit them to source control.</div><h3>Supported integration configuration</h3><ul><li><b>Image:</b> OpenAI Images API using <code>OPENAI_API_KEY</code>.</li><li><b>Video:</b> configurable asynchronous REST adapter using <code>VIDEO_API_BASE_URL</code> and <code>VIDEO_API_KEY</code>. Match the provider's documented API contract.</li><li><b>Video editing:</b> FFmpeg installed on the host.</li></ul></div></section>
+<footer>VIPPER AI STUDIO · Self-hosted starter · Secure-by-default architecture</footer>
+</main></div><script src="/static/app.js"></script></body></html>
